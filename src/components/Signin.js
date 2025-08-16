@@ -42,7 +42,7 @@ function Signin() {
       const user = userCredential.user;
       const userDoc = doc(database, "Users", user.uid);
       await setDoc(userDoc, {
-        username: username.trim(),
+        username: username ? username.trim() : 'No Username',
         email: user.email,
         profile_image: "profile.png",
       });
@@ -108,9 +108,11 @@ function Signin() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        backgroundImage:
-          "url('https://source.unsplash.com/1600x900/?technology,teamwork')",
-        backgroundSize: "cover",
+        backgroundColor: "#121212", // Dark background color
+        color: "#ffffff", // Light text color
+        // You can still use a background image if you prefer, but make it subtle
+        // backgroundImage: "url(\'your-dark-theme-background-image.jpg\')",
+        // backgroundSize: "cover",
       }}
     >
       <ToastContainer autoClose={3000} position="top-right" />
@@ -120,8 +122,9 @@ function Signin() {
           borderRadius: "10px",
           maxWidth: "400px",
           width: "100%",
-          boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+          boxShadow: "0 4px 10px rgba(0, 0, 0, 0.5)", // Adjust shadow for dark theme
           position: "relative",
+          backgroundColor: "#1e1e1e", // Slightly lighter dark shade for the paper
         }}
       >
         <Box
@@ -145,7 +148,7 @@ function Signin() {
         </Box>
         <Typography
           variant="h5"
-          style={{ textAlign: "center", marginBottom: "20px", fontWeight: "bold" }}
+          style={{ textAlign: "center", marginBottom: "20px", fontWeight: "bold", color: "#ffffff" }} // Light text color
         >
           {isSigningUp ? "Sign Up" : "Sign In"}
         </Typography>
@@ -154,6 +157,12 @@ function Signin() {
             label="Username"
             variant="outlined"
             fullWidth
+            InputLabelProps={{
+              style: { color: '#aaaaaa' }, // Light label color
+            }}
+            InputProps={{
+              style: { color: '#ffffff' }, // Light input text color
+            }}
             style={{ marginBottom: "15px" }}
             onChange={(e) => setUsername(e.target.value.trim())}
           />
@@ -162,6 +171,12 @@ function Signin() {
           label="Email"
           variant="outlined"
           fullWidth
+          InputLabelProps={{
+            style: { color: '#aaaaaa' }, // Light label color
+          }}
+          InputProps={{
+            style: { color: '#ffffff' }, // Light input text color
+          }}
           style={{ marginBottom: "15px" }}
           onChange={(e) => setEmail(e.target.value.trim())}
         />
@@ -170,6 +185,12 @@ function Signin() {
           type="password"
           variant="outlined"
           fullWidth
+          InputLabelProps={{
+            style: { color: '#aaaaaa' }, // Light label color
+          }}
+          InputProps={{
+            style: { color: '#ffffff' }, // Light input text color
+          }}
           style={{ marginBottom: "15px" }}
           onChange={(e) => setPassword(e.target.value.trim())}
         />
@@ -178,17 +199,16 @@ function Signin() {
             variant="contained"
             color="primary"
             fullWidth
-            style={{ marginBottom: "15px" }}
+            style={{ marginBottom: "15px", backgroundColor: "#007bff", color: "#ffffff" }} // Dark theme primary button
             onClick={handleSignUpWithEmail}
           >
-            Sign Up
           </Button>
         ) : (
           <Button
             variant="contained"
             color="primary"
             fullWidth
-            style={{ marginBottom: "15px" }}
+            style={{ marginBottom: "15px", backgroundColor: "#007bff", color: "#ffffff" }}
             onClick={handleSignInWithEmail}
           >
             Sign In
@@ -198,7 +218,7 @@ function Signin() {
           variant="outlined"
           color="primary"
           fullWidth
-          style={{ marginBottom: "15px" }}
+          style={{ marginBottom: "15px", color: "#007bff", borderColor: "#007bff" }} // Dark theme outlined button
           onClick={handleSignInWithGoogle}
         >
           {isSigningUp ? "Sign Up with Google" : "Sign In with Google"}
@@ -208,6 +228,7 @@ function Signin() {
             variant="text"
             color="secondary"
             fullWidth
+            style={{ color: "#aaaaaa" }} // Light text color for forgot password
             onClick={handleForgotPassword}
           >
             Forgot Password?
@@ -218,7 +239,7 @@ function Signin() {
           style={{
             textAlign: "center",
             marginTop: "10px",
-            color: "gray",
+            color: "#aaaaaa", // Light text color
           }}
         >
           {isSigningUp ? "Already have an account?" : "Don't have an account?"}{" "}
